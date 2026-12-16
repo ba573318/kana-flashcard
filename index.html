@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ef">
+<title>五十音翻牌練習</title>
+<style>
+:root{--bg:#f5f3ef;--panel:#fff;--ink:#252525;--muted:#777;--accent:#496b62;--accent2:#e7efeb;--line:#e7e3dc;--bad:#a34e49;--good:#3d765c;--shadow:0 8px 28px #2a24170d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,select{font:inherit}button{cursor:pointer}.wrap{max-width:1080px;margin:auto;padding:26px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{font-size:clamp(21px,4vw,30px);font-weight:800;letter-spacing:.03em}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.12em;margin-top:3px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:12px;font-weight:650;transition:.15s}.btn:hover{transform:translateY(-1px);border-color:#aabbb4}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.soft{background:var(--accent2);border-color:var(--accent2);color:var(--accent)}.btn.danger{color:var(--bad)}.btn.small{font-size:13px;padding:7px 11px}.btn.active{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.choice{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#fff;font-size:14px}
+.table-wrap{overflow-x:auto}.kana-table{border-collapse:separate;border-spacing:5px;width:100%;min-width:530px}.kana-table td{min-width:58px}.kana-table th{font-size:12px;color:var(--muted);font-weight:600}.kana-table td{padding:0}.kana{width:100%;min-width:48px;min-height:54px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:22px;color:var(--ink);position:relative}.kana:hover{border-color:#91a99e}.kana.selected{background:var(--accent2);border:2px solid var(--accent);color:var(--accent);font-weight:800}.kana:disabled{opacity:.25;cursor:default;background:#f8f7f5}.kana .roman{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:1px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 5px}.section-head:first-of-type{margin-top:0}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.setting label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}.setting select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.startbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.count{font-size:13px;color:var(--muted)}
+#practice{display:none}.practice-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#f8f7f4;border-radius:12px;padding:9px 13px;font-size:13px}.stat b{font-size:17px;margin-left:5px}
+.progress{height:7px;background:#efede8;border-radius:99px;overflow:hidden;margin:16px 0}.progress>div{height:100%;background:var(--accent);width:0;transition:width .2s}
+.flashcard{width:min(100%,520px);height:300px;margin:22px auto 16px;perspective:1000px;cursor:pointer;outline:none}.card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.7,.2,1)}.flashcard.flipped .card-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;backface-visibility:hidden;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow)}.face.back{transform:rotateY(180deg);background:#f0f5f1}.face .kana-big{font-size:clamp(88px,18vw,130px);line-height:1.2;font-weight:650}.face .romaji{font-size:clamp(38px,8vw,54px);font-weight:750;color:var(--accent);letter-spacing:.03em}.face .hint{font-size:12px;color:var(--muted);margin-top:14px}
+.practice-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.grade{display:flex;justify-content:center;gap:10px;margin:14px 0}.grade .btn{min-width:115px}.grade .correct{background:#eaf3ed;color:var(--good);border-color:#d5e7da}.grade .wrong{background:#f8eeec;color:var(--bad);border-color:#efd9d5}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:18px}.mini-card{min-height:116px;border:1px solid var(--line);border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;box-shadow:0 3px 12px #00000008}.mini-card .mini-kana{font-size:43px}.mini-card .mini-romaji{font-size:19px;color:var(--accent);font-weight:750}.mini-card .mini-index{font-size:10px;color:var(--muted)}.mini-card.flipped{background:#f0f5f1;border-color:#cbdad2}
+.hidden{display:none!important}.footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:600px){.wrap{padding:18px 12px 40px}.panel{padding:15px;border-radius:16px}.flashcard{height:260px}.kana{min-width:42px;min-height:49px}.grade .btn{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">五十音翻牌練習<small>KANA FLASHCARDS · 日文假名記憶訓練</small></div><span class="pill">平假名・片假名</span></header>
+<section id="setup" class="panel">
+<h2>① 選擇練習內容</h2>
+<div class="choice-row" role="group" aria-label="假名種類">
+<label class="choice"><input type="radio" name="script" value="hiragana" checked> 平假名</label>
+<label class="choice"><input type="radio" name="script" value="katakana"> 片假名</label>
+<label class="choice"><input type="radio" name="script" value="both"> 平假名＋片假名</label>
+</div>
+<div class="toolbar" style="margin-bottom:12px">
+<button class="btn small" id="selectAll">全選可用假名</button><button class="btn small" id="clearAll">全部取消</button>
+<span class="count" id="selectedCount">已選 0 個</span>
+</div>
+<div id="kanaPicker"><p class="muted">正在載入假名選擇表…若此訊息一直沒有消失，請使用 Safari／Chrome 開啟此 HTML 檔案。</p></div>
+<div class="section-head"><h2>② 練習設定</h2></div>
+<div class="settings-grid">
+<div class="setting"><label for="mode">顯示模式</label><select id="mode"><option value="single">單張翻牌</option><option value="grid">多張卡片排列</option><option value="both" selected>兩種模式都提供</option></select></div>
+<div class="setting"><label for="order">卡片順序</label><select id="order"><option value="random" selected>隨機排列</option><option value="normal">依五十音順序</option></select></div>
+<div class="setting"><label for="direction">卡片正面</label><select id="direction"><option value="kana" selected>先顯示假名</option><option value="romaji">先顯示羅馬拼音</option></select></div>
+</div>
+<div class="startbar"><span class="count">包含基本音、濁音、半濁音及拗音。</span><button class="btn primary" id="start">開始練習 →</button></div>
+</section>
+<section id="practice" class="panel">
+<div class="practice-top">
+<div><h2 style="margin-bottom:4px">練習中</h2><span class="muted" id="practiceLabel">平假名</span></div>
+<div class="stats"><div class="stat">已評分<b id="statDone">0</b></div><div class="stat">答對<b id="statCorrect" style="color:var(--good)">0</b></div><div class="stat">答錯<b id="statWrong" style="color:var(--bad)">0</b></div><div class="stat">正確率<b id="statRate">—</b></div></div>
+</div>
+<div class="progress"><div id="progressFill"></div></div>
+<div id="singleView">
+<div class="muted" style="text-align:center" id="cardPosition">第 1 張</div>
+<div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="點擊翻轉卡片">
+<div class="card-inner"><div class="face front"><div class="kana-big" id="frontText">あ</div><div class="hint">點擊卡片翻面</div></div><div class="face back"><div class="romaji" id="backText">a</div><div class="hint">羅馬拼音</div></div></div></div>
+<div class="toolbar" style="justify-content:center;margin-bottom:12px"><button class="btn small" id="soundBtn">🔊 播放發音</button><button class="btn small" id="flipBtn">翻轉卡片</button></div>
+<div class="grade"><button class="btn wrong" id="markWrong">✕ 不熟悉</button><button class="btn correct" id="markCorrect">✓ 我答對了</button></div>
+<div class="practice-controls"><button class="btn" id="prev">← 上一張</button><button class="btn primary" id="next">下一張 →</button></div>
+</div>
+<div id="gridView" class="hidden"><div class="muted">點選任一卡片即可翻面；再次點選可翻回。可使用下方按鈕播放發音。</div><div id="gridCards" class="grid-cards"></div></div>
+<div class="toolbar" style="justify-content:center;margin-top:20px"><button class="btn" id="shuffle">🔀 重新洗牌</button><button class="btn" id="restart">重新開始</button><button class="btn danger" id="backSetup">返回選擇</button></div>
+<div id="completeMsg" class="muted" style="text-align:center;margin-top:14px"></div>
+</section>
+<p class="footer-note">發音功能使用瀏覽器內建語音合成；若裝置沒有日文語音，請至系統語音設定安裝日文語音。</p>
+</div>
+<script>
+const rows = [
+{label:'あ行',items:[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o']]},
+{label:'か行',items:[['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko']]},
+{label:'さ行',items:[['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so']]},
+{label:'た行',items:[['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to']]},
+{label:'な行',items:[['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no']]},
+{label:'は行',items:[['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho']]},
+{label:'ま行',items:[['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo']]},
+{label:'や行',items:[['や','ya'],null,['ゆ','yu'],null,['よ','yo']]},
+{label:'ら行',items:[['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro']]},
+{label:'わ行',items:[['わ','wa'],null,null,null,['を','wo']]},
+{label:'ん',items:[['ん','n'],null,null,null,null]}
+];
+const dakuten = [{label:'濁音・半濁音',items:[['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do'],['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']]}];
+const yoon = [{label:'拗音',items:[['きゃ','kya'],['きゅ','kyu'],['きょ','kyo'],['しゃ','sha'],['しゅ','shu'],['しょ','sho'],['ちゃ','cha'],['ちゅ','chu'],['ちょ','cho'],['にゃ','nya'],['にゅ','nyu'],['にょ','nyo'],['ひゃ','hya'],['ひゅ','hyu'],['ひょ','hyo'],['みゃ','mya'],['みゅ','myu'],['みょ','myo'],['りゃ','rya'],['りゅ','ryu'],['りょ','ryo'],['ぎゃ','gya'],['ぎゅ','gyu'],['ぎょ','gyo'],['じゃ','ja'],['じゅ','ju'],['じょ','jo'],['ぢゃ','ja'],['ぢゅ','ju'],['ぢょ','jo'],['びゃ','bya'],['びゅ','byu'],['びょ','byo'],['ぴゃ','pya'],['ぴゅ','pyu'],['ぴょ','pyo']]}];
+const cols=['a','i','u','e','o'];
+let selected=new Set(),deck=[],index=0,flipped=false,correct=0,wrong=0,rated=new Map(),currentScript='hiragana';
+const $=id=>document.getElementById(id),toKata=s=>s.replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+function allKana(){let a=[];[...rows,...dakuten,...yoon].forEach(g=>g.items.forEach(x=>{if(x)a.push({h:x[0],r:x[1]})}));return a}
+const base=allKana();
+function scriptValue(){return document.querySelector('input[name="script"]:checked').value}
+function renderPicker(){currentScript=scriptValue();const groups=[...rows,...dakuten,...yoon];let out='';groups.forEach((g,gi)=>{out+=`<div class="section-head"><h3>${g.label}</h3><button class="btn small" data-row="${gi}">選擇本區</button></div>`;if(gi<rows.length){out+='<div class="table-wrap"><table class="kana-table"><thead><tr><th></th>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';out+=`<tr><th>${g.label}</th>`;g.items.forEach(x=>{out+=x?`<td>${kanaButton(x)}</td>`:'<td></td>'});out+='</tr></tbody></table></div>'}else{out+='<div class="toolbar" style="gap:6px;margin-bottom:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr))">';g.items.forEach(x=>out+=kanaButton(x));out+='</div>'}});$('kanaPicker').innerHTML=out;$('kanaPicker').querySelectorAll('[data-kana]').forEach(b=>b.addEventListener('click',()=>toggleKana(b.dataset.kana)));$('kanaPicker').querySelectorAll('[data-row]').forEach(b=>b.addEventListener('click',()=>toggleGroup(+b.dataset.row)));updateCount()}
+function kanaButton(x){const display=currentScript==='katakana'?toKata(x[0]):x[0];return `<button class="kana ${selected.has(x[0])?'selected':''}" data-kana="${x[0]}">${display}<span class="roman">${x[1]}</span></button>`}
+function toggleKana(k){selected.has(k)?selected.delete(k):selected.add(k);renderPicker()}
+function toggleGroup(i){const items=[...rows,...dakuten,...yoon][i].items.filter(Boolean).map(x=>x[0]),all=items.every(k=>selected.has(k));items.forEach(k=>all?selected.delete(k):selected.add(k));renderPicker()}
+function updateCount(){$('selectedCount').textContent=`已選 ${selected.size} 個`}
+function buildDeck(){const types=scriptValue(),arr=base.filter(x=>selected.has(x.h)),result=[];arr.forEach(x=>{if(types==='hiragana'||types==='both')result.push({char:x.h,romaji:x.r,script:'平假名'});if(types==='katakana'||types==='both')result.push({char:toKata(x.h),romaji:x.r,script:'片假名'})});if($('order').value==='random')shuffleArray(result);return result}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+function start(){if(!selected.size){alert('請至少選擇一個假名。');return}deck=buildDeck();index=0;correct=0;wrong=0;rated.clear();$('setup').style.display='none';$('practice').style.display='block';$('practiceLabel').textContent=scriptValue()==='both'?'平假名＋片假名':scriptValue()==='hiragana'?'平假名':'片假名';const mode=$('mode').value;$('singleView').classList.toggle('hidden',mode==='grid');$('gridView').classList.toggle('hidden',mode==='single');renderAll()}
+function renderAll(){renderStats();if(!$('singleView').classList.contains('hidden'))renderCard();if(!$('gridView').classList.contains('hidden'))renderGrid()}
+function renderStats(){const done=correct+wrong;$('statDone').textContent=done;$('statCorrect').textContent=correct;$('statWrong').textContent=wrong;$('statRate').textContent=done?Math.round(correct/done*100)+'%':'—';$('progressFill').style.width=(done/deck.length*100)+'%';$('completeMsg').textContent=done===deck.length?`本輪已完成！答對 ${correct} 張、答錯 ${wrong} 張。`:`已評分 ${done} / ${deck.length} 張`}
+function itemKey(x){return x.script+':'+x.char}
+function renderCard(){const item=deck[index];flipped=$('direction').value==='romaji';$('flashcard').classList.toggle('flipped',flipped);$('frontText').textContent=$('direction').value==='kana'?item.char:item.romaji;$('backText').textContent=$('direction').value==='kana'?item.romaji:item.char;$('cardPosition').textContent=`第 ${index+1} / ${deck.length} 張 · ${item.script}`;$('markCorrect').disabled=rated.has(itemKey(item));$('markWrong').disabled=rated.has(itemKey(item));$('markCorrect').style.opacity=rated.has(itemKey(item))?.55:1;$('markWrong').style.opacity=rated.has(itemKey(item))?.55:1}
+function flip(){flipped=!flipped;$('flashcard').classList.toggle('flipped',flipped)}
+function move(n){index=(index+n+deck.length)%deck.length;renderCard()}
+function grade(ok){const item=deck[index],key=itemKey(item);if(rated.has(key))return;rated.set(key,ok);if(ok)correct++;else wrong++;renderStats();renderCard();if(index<deck.length-1)move(1)}
+function renderGrid(){let html='';deck.forEach((x,i)=>{const key=itemKey(x),isFlip=gridFlipped.has(key),face=$('direction').value==='kana'?(isFlip?x.romaji:x.char):(isFlip?x.char:x.romaji);html+=`<button class="mini-card ${isFlip?'flipped':''}" data-index="${i}"><span class="${face.length>2?'mini-romaji':'mini-kana'}">${face}</span><span class="mini-index">${i+1} · ${x.script}</span></button>`});$('gridCards').innerHTML=html;$('gridCards').querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>{const x=deck[+b.dataset.index],key=itemKey(x);gridFlipped.has(key)?gridFlipped.delete(key):gridFlipped.add(key);renderGrid()}))}
+const gridFlipped=new Set();
+function sayKana(text){if(!('speechSynthesis'in window)){alert('此瀏覽器不支援語音播放。');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.82;const ja=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ja'));if(ja)u.voice=ja;window.speechSynthesis.speak(u)}
+$('start').onclick=start;$('selectAll').onclick=()=>{base.forEach(x=>selected.add(x.h));renderPicker()};$('clearAll').onclick=()=>{selected.clear();renderPicker()};document.querySelectorAll('input[name="script"]').forEach(r=>r.addEventListener('change',renderPicker));
+$('flashcard').onclick=flip;$('flashcard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('flipBtn').onclick=flip;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('markCorrect').onclick=()=>grade(true);$('markWrong').onclick=()=>grade(false);$('soundBtn').onclick=()=>sayKana(deck[index].char);
+$('shuffle').onclick=()=>{shuffleArray(deck);index=0;gridFlipped.clear();renderAll()};$('restart').onclick=()=>{index=0;correct=0;wrong=0;rated.clear();gridFlipped.clear();if($('order').value==='random')shuffleArray(deck);renderAll()};
+$('backSetup').onclick=()=>{$('practice').style.display='none';$('setup').style.display='block';if('speechSynthesis'in window)window.speechSynthesis.cancel()};
+$('mode').onchange=()=>{const m=$('mode').value;$('singleView').classList.toggle('hidden',m==='grid');$('gridView').classList.toggle('hidden',m==='single');renderAll()};
+renderPicker();
+</script>
+</body>
+</html>
